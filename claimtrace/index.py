@@ -121,7 +121,8 @@ def build_index(name: str = config.INDEX_NAME, model_id: str = config.MODEL_ID) 
     }
     (folder / "manifest.json").write_text(json.dumps(manifest, indent=2))
     print(f"wrote {folder}  total {manifest['build_seconds']}s")
-    write_build_results(folder, manifest, str(model.device))
+    flags = dict(sorted(Counter(f for p in patents for f in p.flags).items()))
+    write_build_results(folder, manifest, str(model.device), flags)
 
 
 def disk_bytes(path: Path) -> int:
@@ -130,12 +131,13 @@ def disk_bytes(path: Path) -> int:
     return sum(f.stat().st_size for f in path.rglob("*") if f.is_file())
 
 
-def write_build_results(folder: Path, manifest: dict, device: str) -> None:
+def write_build_results(folder: Path, manifest: dict, device: str, flags: dict) -> None:
     """Copy build facts to results/, because index/ is never committed."""
     build = {
         "patents": manifest["patents"],
         "passages_total": manifest["passages_total"],
         "passages_by_kind": manifest["passages_by_kind"],
+        "patents_flagged": flags,
         "embed_seconds": manifest["embed_seconds"],
         "device": device,
         "index_bytes": disk_bytes(folder),
