@@ -1,0 +1,9 @@
+data/
+models/
+index/
+.venv/
+__pycache__/
+*.npy
+CLAUDE.local.md
+.claude/
+.pytest_cache/
