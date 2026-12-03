@@ -27,7 +27,9 @@ class Refused(Exception):
 
 def build(version: str, n_weeks: int) -> None:
     folder = POC / version
-    (folder / "data").mkdir(parents=True, exist_ok=True)
+    if folder.exists():
+        raise Refused(f"{version} already exists; a version is never rebuilt in place")
+    (folder / "data").mkdir(parents=True)
     for week in WEEKS[:n_weeks]:
         shutil.copy(week, folder / "data" / week.name)  # each version owns its data snapshot
     texts = build_passages(load_patents(folder / "data", quiet=True))[3]
