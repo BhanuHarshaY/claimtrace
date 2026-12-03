@@ -21,7 +21,10 @@ EVIDENCE_CHARS = 300
 CLAIM_NUM_RE = r"^\s*(\d+)\s*\.?\s*(?:-\s*(\d+)\s*)?\.(?:\s+|$)"
 CLAIM_REF_RE = r"\bclaims?\s+\d+"
 DEP_WINDOW = 250
-CANCELLED_PREFIXES = ("(canceled)", "(cancelled)")
+# A cancelled item: number or range, then any of ".", ":", "-" or nothing, then "(canceled)".
+# Covers "17 . (canceled)", "1 - 5 . (canceled)", "1 .- 15 . (canceled)", "1 - 15 : (canceled)",
+# and "1 - 10 (canceled)".
+CANCELLED_RE = r"^\s*\d+[\s.:\-\d]*\(cancell?ed\)"
 
 # Benchmark: hybrid rank only. Filters span 3% (B60D) to 100% (none) of the 640 patents.
 BENCH_K = DEFAULT_K
@@ -78,3 +81,10 @@ TRAIN_LR = 2e-5
 TRAIN_EPOCHS = 3
 TRAIN_WARMUP_RATIO = 0.1
 MAX_SEQ_LENGTH = 256
+
+# Error cases (results/error_cases.md): raw content, notes are written in the README.
+ERROR_MISSES = 3  # largest hybrid-ft target ranks
+ERROR_REGRESSIONS = 2  # largest dense-ft rank increases over dense-base
+ERROR_TOP = 3
+ERROR_QUERY_CHARS = 300
+ERROR_TEXT_CHARS = 200

@@ -10,6 +10,7 @@ from pathlib import Path
 from claimtrace import config
 
 CLAIM_NUM = re.compile(config.CLAIM_NUM_RE)
+CANCELLED = re.compile(config.CANCELLED_RE, re.IGNORECASE)
 CLAIM_REF = re.compile(config.CLAIM_REF_RE)
 FILE_DATE = re.compile(r"patents_ipa(\d{6})\.json")
 
@@ -39,15 +40,13 @@ def parse_claims(items: list[str]) -> list[Claim]:
     claims = []
     for item in items:
         text = item.strip()
-        if not text:
+        if not text or CANCELLED.match(text):
             continue
         m = CLAIM_NUM.match(text)
         if m is None:
             claims.append(Claim(None, text, None, True))
             continue
         body = text[m.end():]
-        if body.lower().startswith(config.CANCELLED_PREFIXES):
-            continue
         dependent = CLAIM_REF.search(body[: config.DEP_WINDOW]) is not None
         claims.append(Claim(int(m.group(1)), body, dependent, False))
     return claims

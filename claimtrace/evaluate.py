@@ -32,9 +32,20 @@ def make_split(patents: list[Patent]) -> dict:
         "train": sorted(doc for k in keys[n_test:] for doc in groups[k]),
         "test": sorted(doc for k in keys[:n_test] for doc in groups[k]),
     }
+    check_split(patents, split)
     config.RESULTS_DIR.mkdir(exist_ok=True)
     (config.RESULTS_DIR / "split.json").write_text(json.dumps(split, indent=2))
     return split
+
+
+def check_split(patents: list[Patent], split: dict) -> None:
+    """Recompute groups from the patents, so the check does not trust the split code."""
+    group_of = {p.doc_number: group_key(p) for p in patents}
+    shared_docs = set(split["train"]) & set(split["test"])
+    shared_groups = {group_of[d] for d in split["train"]} & {group_of[d] for d in split["test"]}
+    print(f"split check: {len(shared_docs)} doc numbers and {len(shared_groups)} groups "
+          "in both train and test")
+    assert not shared_docs and not shared_groups, "train/test leak"
 
 
 def make_queries(index: Index, test_docs: list[str]) -> list[dict]:
@@ -149,7 +160,7 @@ def tables(systems: dict, comparisons: list[dict]) -> str:
     lines = ["| system | slice | n | Hit@1 | Hit@10 | Hit@30 | MRR@10 |", "|---|---|---|---|---|---|---|"]
     for system, slices in systems.items():
         for name, m in slices.items():
-            cells = [f"{m.get(key, float('nan')):.3f}" for key in ("hit@1", "hit@10", "hit@30", "mrr@10")]
+            cells = [f"{m[key]:.3f}" if m["n"] else "n/a" for key in ("hit@1", "hit@10", "hit@30", "mrr@10")]
             lines.append(f"| {system} | {name} | {m['n']} | " + " | ".join(cells) + " |")
     lines += ["", "| system | baseline | slice | n | ΔMRR@10 | 95% CI | wins / losses / ties |",
               "|---|---|---|---|---|---|---|"]
@@ -212,3 +223,57 @@ def run_eval() -> None:
     print(tables(systems, comparisons))
     print("wrote results/eval.json, metrics.md, split.json, runs/*.jsonl")
     print(f"total {time.perf_counter() - start:.1f}s")
+
+
+def load_runs() -> dict[str, dict[str, int | None]]:
+    runs = {}
+    for system in config.EVAL_SYSTEMS:
+        lines = (config.RESULTS_DIR / "runs" / f"{system}.jsonl").read_text().splitlines()
+        runs[system] = {row["doc_number"]: row["rank"] for row in map(json.loads, lines)}
+    return runs
+
+
+def error_case(index: Index, query: dict, runs: dict, system: str, rank: str) -> list[str]:
+    doc, chars = query["doc_number"], config.ERROR_TEXT_CHARS
+    p = index.patents[index.by_doc[doc]]
+    vector = encode(index.encoder, [query["text"]])[0]
+    top = search_encoded(index, query["text"], vector, Filters(), rank, config.ERROR_TOP, config.EVAL_KINDS)
+    lines = [f"Query (first claim item, headless={query['headless']}): "
+             f"{query['text'][:config.ERROR_QUERY_CHARS]}", "", f"Target: {p.title}", "",
+             f"Target abstract: {p.abstract[:chars]}", "", "| " + " | ".join(runs) + " |",
+             "|" + "---|" * len(runs),
+             "| " + " | ".join(str(r[doc] or "not scored") for r in runs.values()) + " |", "",
+             f"Top {config.ERROR_TOP} retrieved by {system}:", ""]
+    lines += [f"{r.rank}. {r.doc_number} {r.title} [{r.evidence_kind}: {r.evidence_ref}] "
+              f"{r.evidence_text[:chars]}" for r in top]
+    return lines + [""]
+
+
+def write_error_cases() -> None:
+    runs = load_runs()
+    ft = Index.load(config.FT_INDEX_NAME)
+    split = json.loads((config.RESULTS_DIR / "split.json").read_text())
+    queries = {q["doc_number"]: q for q in make_queries(ft, split["test"])}
+    worst = len(ft.patents) + 1  # stand-in rank for a target that was never scored
+
+    def rank(system: str, doc: str) -> int:
+        return runs[system][doc] or worst
+
+    docs = sorted(queries)  # stable sorts below then break ties by doc number
+    misses = sorted(docs, key=lambda d: -rank("hybrid-ft", d))[: config.ERROR_MISSES]
+    losses = [d for d in docs if rank("dense-ft", d) > rank("dense-base", d)]
+    regressions = sorted(losses, key=lambda d: (rank("dense-base", d) - rank("dense-ft", d),
+                         reciprocal(runs["dense-ft"][d]) - reciprocal(runs["dense-base"][d])))
+    out = ["# Error cases", "",
+           "Overall eval run: abstract and description passages of all 640 patents, no filters.",
+           f"Hybrid-ft misses: the {config.ERROR_MISSES} largest hybrid-ft target ranks.",
+           f"Dense-ft regressions: the {config.ERROR_REGRESSIONS} largest rank increases over dense-base, "
+           "ties broken by reciprocal-rank loss, then doc number.", ""]
+    for n, doc in enumerate(misses, start=1):
+        out += [f"## {n}. hybrid-ft miss: {doc}", ""] + error_case(ft, queries[doc], runs, "hybrid-ft", "hybrid")
+    for n, doc in enumerate(regressions[: config.ERROR_REGRESSIONS], start=len(misses) + 1):
+        out += [f"## {n}. dense-ft regression vs dense-base: {doc}", ""]
+        out += error_case(ft, queries[doc], runs, "dense-ft", "dense")
+    (config.RESULTS_DIR / "error_cases.md").write_text("\n".join(out))
+    print(f"wrote results/error_cases.md ({len(misses)} misses, "
+          f"{min(len(regressions), config.ERROR_REGRESSIONS)} of {len(regressions)} dense-ft regressions)")

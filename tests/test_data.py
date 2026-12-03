@@ -19,7 +19,8 @@ def test_headless_keeps_text_and_has_no_number():
 
 
 def test_cancelled_items_dropped_in_all_forms():
-    items = ["1 - 5 . (canceled)", "1 .- 15 . (canceled)", "17 . (canceled)", "18 . A tire."]
+    items = ["1 - 5 . (canceled)", "1 .- 15 . (canceled)", "17 . (canceled)", "1 - 15 : (canceled)",
+             "1 - 10 (canceled)", "2 . (Cancelled)", "18 . A tire."]
     assert [c.num for c in parse_claims(items)] == [18]
 
 
