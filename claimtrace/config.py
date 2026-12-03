@@ -63,4 +63,18 @@ EVAL_SYSTEMS = {  # system -> (index name, rank mode)
     "bm25": ("base", "bm25"),
     "dense-base": ("base", "dense"),
     "hybrid-base": ("base", "hybrid"),
+    "dense-ft": ("ft", "dense"),
+    "hybrid-ft": ("ft", "hybrid"),
 }
+COMPARISONS = [("dense-ft", "dense-base"), ("hybrid-ft", "hybrid-base")]  # (system, baseline)
+BOOTSTRAP_RESAMPLES = 1000
+OVERLAP_HIGH = 0.9  # descriptive statistic only, not used for any decision
+
+# Part 3 training. Fixed before any fine-tuned test-set run.
+FT_MODEL_DIR = ROOT / "models" / "claimtrace-ft"
+FT_INDEX_NAME = "ft"
+TRAIN_BATCH_SIZE = 16
+TRAIN_LR = 2e-5
+TRAIN_EPOCHS = 3
+TRAIN_WARMUP_RATIO = 0.1
+MAX_SEQ_LENGTH = 256

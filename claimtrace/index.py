@@ -31,6 +31,11 @@ def tokenize(texts: list[str]) -> list[list[str]]:
     return bm25s.tokenize(texts, stopwords="en", return_ids=False, show_progress=False)
 
 
+def abstract_text(p: Patent) -> str:
+    """The abstract passage: "title. abstract". Training uses the same text as its positive."""
+    return ". ".join(part for part in (p.title, p.abstract) if part)
+
+
 def build_passages(patents: list[Patent]) -> tuple[np.ndarray, list[str], list[str], list[str]]:
     """Return (patent row, kind, ref, text) for every passage, in a fixed order."""
     rows, kinds, refs, texts = [], [], [], []
@@ -42,7 +47,7 @@ def build_passages(patents: list[Patent]) -> tuple[np.ndarray, list[str], list[s
         texts.append(text)
 
     for row, p in enumerate(patents):
-        head = ". ".join(part for part in (p.title, p.abstract) if part)
+        head = abstract_text(p)
         if head:
             add(row, "abstract", "abstract", head)
         for i, claim in enumerate(p.claims, start=1):

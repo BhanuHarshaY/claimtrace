@@ -1,0 +1,18 @@
+{
+  "patents": 640,
+  "passages_total": 32274,
+  "passages_by_kind": {
+    "abstract": 640,
+    "claim": 10413,
+    "description": 21221
+  },
+  "patents_flagged": {
+    "headless_claims": 613,
+    "no_description": 119
+  },
+  "embed_seconds": 40.6,
+  "device": "mps:0",
+  "index_bytes": 59881619,
+  "embeddings_bytes": 49572992,
+  "bm25_bytes": 10308281
+}
