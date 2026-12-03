@@ -1,0 +1,694 @@
+{
+  "machine": "macOS-26.5.1-arm64-arm-64bit arm64",
+  "device": "mps:0",
+  "patents": 640,
+  "passages": 32274,
+  "rank": "hybrid",
+  "k": 10,
+  "runs": 5,
+  "warmup_passes": 2,
+  "queries": [
+    "reduce tire cavity noise with a sound absorbing member inside the tire",
+    "spoke that connects the hub to the rim and absorbs impact",
+    "trailer hitch ball coupling with a locking mechanism",
+    "tire pressure monitoring sensor mounted on the wheel",
+    "rubber composition for the tread containing silica and a silane coupling agent",
+    "non-pneumatic tire with flexible spokes between the hub and the tread",
+    "wheel cover that improves the aerodynamics of an electric vehicle",
+    "a tread portion; a pair of sidewall portions; a pair of bead portions; a carcass extending between the bead portions; and a belt layer disposed radially outside the carcass, wherein the belt layer comprises steel cords inclined at an angle of 15 to 30 degrees"
+  ],
+  "encode_ms_per_query": [
+    15.721,
+    6.725,
+    5.985,
+    5.726,
+    5.69,
+    3.98,
+    3.308,
+    5.24
+  ],
+  "encode_ms_median": 5.708,
+  "configs": [
+    {
+      "config": "none",
+      "filters": {
+        "cpc": [],
+        "keywords": [],
+        "kw_mode": "all",
+        "title": null,
+        "before": null
+      },
+      "candidate_patents": 640,
+      "candidate_passages": 32274,
+      "prefilter_ms": 6.62,
+      "mask_ms": 0.065,
+      "dense_ms": 5.263,
+      "bm25_ms": 0.904,
+      "bm25_raw_ms": 0.022,
+      "postfilter_ms": 6.281,
+      "top_k_overlap_mean": 10,
+      "per_query": [
+        {
+          "prefilter_ms": 6.6538749961182475,
+          "mask_ms": 0.06566598312929273,
+          "dense_ms": 5.56908396538347,
+          "bm25_ms": 1.0542920208536088,
+          "bm25_raw_ms": 0.03066699719056487,
+          "postfilter_ms": 6.330709031317383,
+          "top_k_overlap": 10
+        },
+        {
+          "prefilter_ms": 6.615708989556879,
+          "mask_ms": 0.06729201413691044,
+          "dense_ms": 5.385416967328638,
+          "bm25_ms": 0.5274579743854702,
+          "bm25_raw_ms": 0.015333003830164671,
+          "postfilter_ms": 5.734207981731743,
+          "top_k_overlap": 10
+        },
+        {
+          "prefilter_ms": 5.610209016595036,
+          "mask_ms": 0.06504100747406483,
+          "dense_ms": 5.164915986824781,
+          "bm25_ms": 0.19245798466727138,
+          "bm25_raw_ms": 0.01183303538709879,
+          "postfilter_ms": 5.445250018965453,
+          "top_k_overlap": 10
+        },
+        {
+          "prefilter_ms": 6.625042005907744,
+          "mask_ms": 0.06470800144597888,
+          "dense_ms": 5.125040945131332,
+          "bm25_ms": 1.3544169487431645,
+          "bm25_raw_ms": 0.025333021767437458,
+          "postfilter_ms": 6.776166032068431,
+          "top_k_overlap": 10
+        },
+        {
+          "prefilter_ms": 6.387915986124426,
+          "mask_ms": 0.06499997107312083,
+          "dense_ms": 5.242957966402173,
+          "bm25_ms": 0.5734169972129166,
+          "bm25_raw_ms": 0.019332976080477238,
+          "postfilter_ms": 6.230457976926118,
+          "top_k_overlap": 10
+        },
+        {
+          "prefilter_ms": 7.772042008582503,
+          "mask_ms": 0.06733299233019352,
+          "dense_ms": 6.611041957512498,
+          "bm25_ms": 2.3138339747674763,
+          "bm25_raw_ms": 0.05995796527713537,
+          "postfilter_ms": 7.437249994836748,
+          "top_k_overlap": 10
+        },
+        {
+          "prefilter_ms": 6.532332976348698,
+          "mask_ms": 0.06791698979213834,
+          "dense_ms": 5.282374972011894,
+          "bm25_ms": 0.7540839724242687,
+          "bm25_raw_ms": 0.01837499439716339,
+          "postfilter_ms": 6.074957957025617,
+          "top_k_overlap": 10
+        },
+        {
+          "prefilter_ms": 7.601582969073206,
+          "mask_ms": 0.06416701944544911,
+          "dense_ms": 5.175707978196442,
+          "bm25_ms": 1.9854169804602861,
+          "bm25_raw_ms": 0.06862502777948976,
+          "postfilter_ms": 7.426083029713482,
+          "top_k_overlap": 10
+        }
+      ]
+    },
+    {
+      "config": "cpc B60D (narrow)",
+      "filters": {
+        "cpc": [
+          "B60D"
+        ],
+        "keywords": [],
+        "kw_mode": "all",
+        "title": null,
+        "before": null
+      },
+      "candidate_patents": 20,
+      "candidate_passages": 919,
+      "prefilter_ms": 0.312,
+      "mask_ms": 0.139,
+      "dense_ms": 0.081,
+      "bm25_ms": 0.055,
+      "bm25_raw_ms": 0.022,
+      "postfilter_ms": 6.423,
+      "top_k_overlap_mean": 9.625,
+      "per_query": [
+        {
+          "prefilter_ms": 0.31450000824406743,
+          "mask_ms": 0.13837497681379318,
+          "dense_ms": 0.08037500083446503,
+          "bm25_ms": 0.05712499842047691,
+          "bm25_raw_ms": 0.02904096618294716,
+          "postfilter_ms": 6.411959009710699,
+          "top_k_overlap": 9
+        },
+        {
+          "prefilter_ms": 0.29066699789837,
+          "mask_ms": 0.13879197649657726,
+          "dense_ms": 0.0803329749032855,
+          "bm25_ms": 0.03870896762236953,
+          "bm25_raw_ms": 0.014542019926011562,
+          "postfilter_ms": 6.136875017546117,
+          "top_k_overlap": 10
+        },
+        {
+          "prefilter_ms": 0.30562496976926923,
+          "mask_ms": 0.1383339986205101,
+          "dense_ms": 0.0813750084489584,
+          "bm25_ms": 0.0511660473421216,
+          "bm25_raw_ms": 0.0112500274553895,
+          "postfilter_ms": 5.739624961279333,
+          "top_k_overlap": 10
+        },
+        {
+          "prefilter_ms": 0.3100840258412063,
+          "mask_ms": 0.13758300337940454,
+          "dense_ms": 0.07979199290275574,
+          "bm25_ms": 0.0530409743078053,
+          "bm25_raw_ms": 0.02475001383572817,
+          "postfilter_ms": 7.102249946910888,
+          "top_k_overlap": 9
+        },
+        {
+          "prefilter_ms": 0.2999580465257168,
+          "mask_ms": 0.1378330052830279,
+          "dense_ms": 0.08120900020003319,
+          "bm25_ms": 0.04979199729859829,
+          "bm25_raw_ms": 0.018041988369077444,
+          "postfilter_ms": 6.433250033296645,
+          "top_k_overlap": 10
+        },
+        {
+          "prefilter_ms": 0.39491697680205107,
+          "mask_ms": 0.17683301120996475,
+          "dense_ms": 0.09033299284055829,
+          "bm25_ms": 0.06812502397224307,
+          "bm25_raw_ms": 0.0321249826811254,
+          "postfilter_ms": 7.196917023975402,
+          "top_k_overlap": 9
+        },
+        {
+          "prefilter_ms": 0.31637499341741204,
+          "mask_ms": 0.14095898950472474,
+          "dense_ms": 0.0922079780139029,
+          "bm25_ms": 0.05883403355255723,
+          "bm25_raw_ms": 0.01854199217632413,
+          "postfilter_ms": 6.295708997640759,
+          "top_k_overlap": 10
+        },
+        {
+          "prefilter_ms": 0.42037497041746974,
+          "mask_ms": 0.14237500727176666,
+          "dense_ms": 0.08120900020003319,
+          "bm25_ms": 0.11654198169708252,
+          "bm25_raw_ms": 0.06733404006808996,
+          "postfilter_ms": 7.647832971997559,
+          "top_k_overlap": 10
+        }
+      ]
+    },
+    {
+      "config": "cpc B60C (broad)",
+      "filters": {
+        "cpc": [
+          "B60C"
+        ],
+        "keywords": [],
+        "kw_mode": "all",
+        "title": null,
+        "before": null
+      },
+      "candidate_patents": 318,
+      "candidate_passages": 17281,
+      "prefilter_ms": 3.56,
+      "mask_ms": 0.18,
+      "dense_ms": 2.591,
+      "bm25_ms": 0.598,
+      "bm25_raw_ms": 0.022,
+      "postfilter_ms": 6.248,
+      "top_k_overlap_mean": 9.375,
+      "per_query": [
+        {
+          "prefilter_ms": 3.7111660349182785,
+          "mask_ms": 0.17608300549909472,
+          "dense_ms": 2.5385000044479966,
+          "bm25_ms": 0.7134169572964311,
+          "bm25_raw_ms": 0.028834037948399782,
+          "postfilter_ms": 6.317374994978309,
+          "top_k_overlap": 10
+        },
+        {
+          "prefilter_ms": 3.0366249848157167,
+          "mask_ms": 0.18041598377749324,
+          "dense_ms": 2.547791984397918,
+          "bm25_ms": 0.13825000496581197,
+          "bm25_raw_ms": 0.01491699367761612,
+          "postfilter_ms": 5.863750004209578,
+          "top_k_overlap": 9
+        },
+        {
+          "prefilter_ms": 3.0494589591398835,
+          "mask_ms": 0.17883296823129058,
+          "dense_ms": 2.9334580176509917,
+          "bm25_ms": 0.06295798812061548,
+          "bm25_raw_ms": 0.011750031262636185,
+          "postfilter_ms": 5.825542029924691,
+          "top_k_overlap": 8
+        },
+        {
+          "prefilter_ms": 3.636249981354922,
+          "mask_ms": 0.1783330226317048,
+          "dense_ms": 2.528208016883582,
+          "bm25_ms": 0.7460000342689455,
+          "bm25_raw_ms": 0.025541987270116806,
+          "postfilter_ms": 6.815291999373585,
+          "top_k_overlap": 10
+        },
+        {
+          "prefilter_ms": 3.484708024188876,
+          "mask_ms": 0.18258299678564072,
+          "dense_ms": 2.5524580269120634,
+          "bm25_ms": 0.48275000881403685,
+          "bm25_raw_ms": 0.01783395418897271,
+          "postfilter_ms": 5.996541993226856,
+          "top_k_overlap": 10
+        },
+        {
+          "prefilter_ms": 3.8616249803453684,
+          "mask_ms": 0.18033303786069155,
+          "dense_ms": 2.6452080346643925,
+          "bm25_ms": 0.946875021327287,
+          "bm25_raw_ms": 0.03300001844763756,
+          "postfilter_ms": 7.109750004019588,
+          "top_k_overlap": 10
+        },
+        {
+          "prefilter_ms": 3.187249996699393,
+          "mask_ms": 0.1819159951992333,
+          "dense_ms": 2.6290829991921782,
+          "bm25_ms": 0.1990830060094595,
+          "bm25_raw_ms": 0.018457998521625996,
+          "postfilter_ms": 6.179457996040583,
+          "top_k_overlap": 8
+        },
+        {
+          "prefilter_ms": 4.064958018716425,
+          "mask_ms": 0.1794170239008963,
+          "dense_ms": 2.657625009305775,
+          "bm25_ms": 1.0798330185934901,
+          "bm25_raw_ms": 0.06824999582022429,
+          "postfilter_ms": 7.438708969857544,
+          "top_k_overlap": 10
+        }
+      ]
+    },
+    {
+      "config": "keyword rim",
+      "filters": {
+        "cpc": [],
+        "keywords": [
+          "rim"
+        ],
+        "kw_mode": "all",
+        "title": null,
+        "before": null
+      },
+      "candidate_patents": 94,
+      "candidate_passages": 4671,
+      "prefilter_ms": 4.047,
+      "mask_ms": 3.148,
+      "dense_ms": 0.497,
+      "bm25_ms": 0.166,
+      "bm25_raw_ms": 0.027,
+      "postfilter_ms": 7.067,
+      "top_k_overlap_mean": 9.625,
+      "per_query": [
+        {
+          "prefilter_ms": 3.853958973195404,
+          "mask_ms": 3.0714169843122363,
+          "dense_ms": 0.4902919754385948,
+          "bm25_ms": 0.11600001016631722,
+          "bm25_raw_ms": 0.029332994017750025,
+          "postfilter_ms": 6.883167021442205,
+          "top_k_overlap": 9
+        },
+        {
+          "prefilter_ms": 4.036290978547186,
+          "mask_ms": 3.1554580200463533,
+          "dense_ms": 0.48987503396347165,
+          "bm25_ms": 0.1479579950682819,
+          "bm25_raw_ms": 0.015083001926541328,
+          "postfilter_ms": 6.1562080518342555,
+          "top_k_overlap": 10
+        },
+        {
+          "prefilter_ms": 4.0210000006482005,
+          "mask_ms": 3.231750044506043,
+          "dense_ms": 0.5289159598760307,
+          "bm25_ms": 0.05262502236291766,
+          "bm25_raw_ms": 0.011666037607938051,
+          "postfilter_ms": 6.406333995983005,
+          "top_k_overlap": 10
+        },
+        {
+          "prefilter_ms": 4.056750040035695,
+          "mask_ms": 3.1364159658551216,
+          "dense_ms": 0.4771669628098607,
+          "bm25_ms": 0.19937503384426236,
+          "bm25_raw_ms": 0.0249580480158329,
+          "postfilter_ms": 7.250208989717066,
+          "top_k_overlap": 9
+        },
+        {
+          "prefilter_ms": 3.8409580010920763,
+          "mask_ms": 3.104541974607855,
+          "dense_ms": 0.5039580282755196,
+          "bm25_ms": 0.07029197877272964,
+          "bm25_raw_ms": 0.017749960534274578,
+          "postfilter_ms": 6.6911670146510005,
+          "top_k_overlap": 9
+        },
+        {
+          "prefilter_ms": 4.094750038348138,
+          "mask_ms": 3.140167042147368,
+          "dense_ms": 0.47916697803884745,
+          "bm25_ms": 0.19795895786955953,
+          "bm25_raw_ms": 0.03224995452910662,
+          "postfilter_ms": 7.379625050816685,
+          "top_k_overlap": 10
+        },
+        {
+          "prefilter_ms": 5.159375024959445,
+          "mask_ms": 3.542874997947365,
+          "dense_ms": 0.7262909784913063,
+          "bm25_ms": 0.18404197180643678,
+          "bm25_raw_ms": 0.05979195702821016,
+          "postfilter_ms": 7.400124974083155,
+          "top_k_overlap": 10
+        },
+        {
+          "prefilter_ms": 4.914375022053719,
+          "mask_ms": 3.3796250354498625,
+          "dense_ms": 0.5503339925780892,
+          "bm25_ms": 0.36508397897705436,
+          "bm25_raw_ms": 0.07333297980949283,
+          "postfilter_ms": 8.573499973863363,
+          "top_k_overlap": 10
+        }
+      ]
+    },
+    {
+      "config": "title TIRE",
+      "filters": {
+        "cpc": [],
+        "keywords": [],
+        "kw_mode": "all",
+        "title": "TIRE",
+        "before": null
+      },
+      "candidate_patents": 47,
+      "candidate_passages": 2589,
+      "prefilter_ms": 0.774,
+      "mask_ms": 0.247,
+      "dense_ms": 0.265,
+      "bm25_ms": 0.105,
+      "bm25_raw_ms": 0.021,
+      "postfilter_ms": 6.786,
+      "top_k_overlap_mean": 9.25,
+      "per_query": [
+        {
+          "prefilter_ms": 0.7499999483115971,
+          "mask_ms": 0.2411670284345746,
+          "dense_ms": 0.2662909682840109,
+          "bm25_ms": 0.14345900854095817,
+          "bm25_raw_ms": 0.028499984182417393,
+          "postfilter_ms": 6.652084004599601,
+          "top_k_overlap": 10
+        },
+        {
+          "prefilter_ms": 0.6267910357564688,
+          "mask_ms": 0.23787503596395254,
+          "dense_ms": 0.25224999990314245,
+          "bm25_ms": 0.04999997327104211,
+          "bm25_raw_ms": 0.014833000022917986,
+          "postfilter_ms": 6.1123750056140125,
+          "top_k_overlap": 10
+        },
+        {
+          "prefilter_ms": 0.5717919557355344,
+          "mask_ms": 0.22016698494553566,
+          "dense_ms": 0.23933302145451307,
+          "bm25_ms": 0.03608298720791936,
+          "bm25_raw_ms": 0.011458003427833319,
+          "postfilter_ms": 6.184874975588173,
+          "top_k_overlap": 10
+        },
+        {
+          "prefilter_ms": 0.7973749889060855,
+          "mask_ms": 0.22775004617869854,
+          "dense_ms": 0.2631669631227851,
+          "bm25_ms": 0.13195903738960624,
+          "bm25_raw_ms": 0.02483295975252986,
+          "postfilter_ms": 7.289000030141324,
+          "top_k_overlap": 10
+        },
+        {
+          "prefilter_ms": 0.8035420323722064,
+          "mask_ms": 0.2682909835129976,
+          "dense_ms": 0.28912501875311136,
+          "bm25_ms": 0.07812498370185494,
+          "bm25_raw_ms": 0.01787504879757762,
+          "postfilter_ms": 6.830291997175664,
+          "top_k_overlap": 8
+        },
+        {
+          "prefilter_ms": 0.850957992952317,
+          "mask_ms": 0.2869580057449639,
+          "dense_ms": 0.29204203747212887,
+          "bm25_ms": 0.16195804346352816,
+          "bm25_raw_ms": 0.0315000070258975,
+          "postfilter_ms": 7.952624990139157,
+          "top_k_overlap": 10
+        },
+        {
+          "prefilter_ms": 0.6570420227944851,
+          "mask_ms": 0.25695801014080644,
+          "dense_ms": 0.31245796708390117,
+          "bm25_ms": 0.052333984058350325,
+          "bm25_raw_ms": 0.018042046576738358,
+          "postfilter_ms": 6.7421249696053565,
+          "top_k_overlap": 8
+        },
+        {
+          "prefilter_ms": 0.8880000095814466,
+          "mask_ms": 0.2537909895181656,
+          "dense_ms": 0.25770801585167646,
+          "bm25_ms": 0.19283400615677238,
+          "bm25_raw_ms": 0.06874999962747097,
+          "postfilter_ms": 7.915416965261102,
+          "top_k_overlap": 8
+        }
+      ]
+    },
+    {
+      "config": "cpc B60B + keyword spoke",
+      "filters": {
+        "cpc": [
+          "B60B"
+        ],
+        "keywords": [
+          "spoke"
+        ],
+        "kw_mode": "all",
+        "title": null,
+        "before": null
+      },
+      "candidate_patents": 29,
+      "candidate_passages": 930,
+      "prefilter_ms": 1.886,
+      "mask_ms": 1.653,
+      "dense_ms": 0.085,
+      "bm25_ms": 0.06,
+      "bm25_raw_ms": 0.021,
+      "postfilter_ms": 7.214,
+      "top_k_overlap_mean": 9.5,
+      "per_query": [
+        {
+          "prefilter_ms": 1.9331249641254544,
+          "mask_ms": 1.6858330345712602,
+          "dense_ms": 0.09099999442696571,
+          "bm25_ms": 0.060624966863542795,
+          "bm25_raw_ms": 0.029499991796910763,
+          "postfilter_ms": 7.201207976322621,
+          "top_k_overlap": 10
+        },
+        {
+          "prefilter_ms": 1.8492499948479235,
+          "mask_ms": 1.6478340257890522,
+          "dense_ms": 0.08112500654533505,
+          "bm25_ms": 0.05841703386977315,
+          "bm25_raw_ms": 0.014334043953567743,
+          "postfilter_ms": 6.009374978020787,
+          "top_k_overlap": 9
+        },
+        {
+          "prefilter_ms": 1.8532919930294156,
+          "mask_ms": 1.663166971411556,
+          "dense_ms": 0.09404204320162535,
+          "bm25_ms": 0.039499951526522636,
+          "bm25_raw_ms": 0.011665979400277138,
+          "postfilter_ms": 6.924166984390467,
+          "top_k_overlap": 10
+        },
+        {
+          "prefilter_ms": 1.8783750128932297,
+          "mask_ms": 1.661415968555957,
+          "dense_ms": 0.08283398346975446,
+          "bm25_ms": 0.0629170099273324,
+          "bm25_raw_ms": 0.02462498378008604,
+          "postfilter_ms": 7.749082986265421,
+          "top_k_overlap": 9
+        },
+        {
+          "prefilter_ms": 1.8606660305522382,
+          "mask_ms": 1.6437500016763806,
+          "dense_ms": 0.08533400250598788,
+          "bm25_ms": 0.04583399277180433,
+          "bm25_raw_ms": 0.018040998838841915,
+          "postfilter_ms": 6.52520899893716,
+          "top_k_overlap": 10
+        },
+        {
+          "prefilter_ms": 1.893416978418827,
+          "mask_ms": 1.65049999486655,
+          "dense_ms": 0.08516700472682714,
+          "bm25_ms": 0.07533299503847957,
+          "bm25_raw_ms": 0.03104202914983034,
+          "postfilter_ms": 7.30595801724121,
+          "top_k_overlap": 9
+        },
+        {
+          "prefilter_ms": 1.9073339644819498,
+          "mask_ms": 1.6486250096932054,
+          "dense_ms": 0.08254102431237698,
+          "bm25_ms": 0.05341600626707077,
+          "bm25_raw_ms": 0.018000020645558834,
+          "postfilter_ms": 7.227333029732108,
+          "top_k_overlap": 10
+        },
+        {
+          "prefilter_ms": 1.9902089843526483,
+          "mask_ms": 1.6551250009797513,
+          "dense_ms": 0.08650001836940646,
+          "bm25_ms": 0.14358398038893938,
+          "bm25_raw_ms": 0.06758299423381686,
+          "postfilter_ms": 8.264791045803577,
+          "top_k_overlap": 9
+        }
+      ]
+    },
+    {
+      "config": "before 2024-10-01",
+      "filters": {
+        "cpc": [],
+        "keywords": [],
+        "kw_mode": "all",
+        "title": null,
+        "before": "2024-10-01"
+      },
+      "candidate_patents": 330,
+      "candidate_passages": 15850,
+      "prefilter_ms": 2.891,
+      "mask_ms": 0.069,
+      "dense_ms": 2.263,
+      "bm25_ms": 0.395,
+      "bm25_raw_ms": 0.022,
+      "postfilter_ms": 6.296,
+      "top_k_overlap_mean": 9.75,
+      "per_query": [
+        {
+          "prefilter_ms": 2.964208018966019,
+          "mask_ms": 0.0690409797243774,
+          "dense_ms": 2.256584004499018,
+          "bm25_ms": 0.4271670477464795,
+          "bm25_raw_ms": 0.028875016141682863,
+          "postfilter_ms": 6.453791982494295,
+          "top_k_overlap": 9
+        },
+        {
+          "prefilter_ms": 2.8125420212745667,
+          "mask_ms": 0.0702079851180315,
+          "dense_ms": 2.358625002671033,
+          "bm25_ms": 0.2364999963901937,
+          "bm25_raw_ms": 0.014999997802078724,
+          "postfilter_ms": 6.01770804496482,
+          "top_k_overlap": 10
+        },
+        {
+          "prefilter_ms": 2.573583973571658,
+          "mask_ms": 0.06804201984778047,
+          "dense_ms": 2.259542001411319,
+          "bm25_ms": 0.10016601299867034,
+          "bm25_raw_ms": 0.01166702713817358,
+          "postfilter_ms": 5.775041994638741,
+          "top_k_overlap": 10
+        },
+        {
+          "prefilter_ms": 3.148375020828098,
+          "mask_ms": 0.0695830094628036,
+          "dense_ms": 2.2509999689646065,
+          "bm25_ms": 0.634874973911792,
+          "bm25_raw_ms": 0.024792039766907692,
+          "postfilter_ms": 6.730165972840041,
+          "top_k_overlap": 10
+        },
+        {
+          "prefilter_ms": 2.7486669714562595,
+          "mask_ms": 0.07091695442795753,
+          "dense_ms": 2.3202919983305037,
+          "bm25_ms": 0.2602500026114285,
+          "bm25_raw_ms": 0.017667014617472887,
+          "postfilter_ms": 5.88275003246963,
+          "top_k_overlap": 10
+        },
+        {
+          "prefilter_ms": 3.1832499662414193,
+          "mask_ms": 0.06891699740663171,
+          "dense_ms": 2.2351249936036766,
+          "bm25_ms": 0.7437079912051558,
+          "bm25_raw_ms": 0.03191700670868158,
+          "postfilter_ms": 7.19379197107628,
+          "top_k_overlap": 10
+        },
+        {
+          "prefilter_ms": 2.817832981236279,
+          "mask_ms": 0.06933300755918026,
+          "dense_ms": 2.2658329689875245,
+          "bm25_ms": 0.3631250001490116,
+          "bm25_raw_ms": 0.018584018107503653,
+          "postfilter_ms": 6.137916003353894,
+          "top_k_overlap": 10
+        },
+        {
+          "prefilter_ms": 3.5675829858519137,
+          "mask_ms": 0.0695830094628036,
+          "dense_ms": 2.2793340031057596,
+          "bm25_ms": 0.9777499944902956,
+          "bm25_raw_ms": 0.06741704419255257,
+          "postfilter_ms": 7.383375021163374,
+          "top_k_overlap": 9
+        }
+      ]
+    }
+  ]
+}

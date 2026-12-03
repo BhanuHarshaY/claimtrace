@@ -6,6 +6,7 @@ from dataclasses import asdict
 from datetime import date
 
 from claimtrace import config
+from claimtrace.bench import run_bench
 from claimtrace.index import Index, build_index
 from claimtrace.search import Filters, patent_mask, search
 
@@ -14,6 +15,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(prog="claimtrace")
     sub = parser.add_subparsers(dest="cmd", required=True)
     sub.add_parser("build", help="build index/base from data/")
+    sub.add_parser("bench", help="time pre-filter vs post-filter hybrid search; writes results/bench.json")
     s = sub.add_parser("search", help="search with a text query or a patent's first claim item")
     s.add_argument("query", nargs="?")
     s.add_argument("--patent", help="doc number; query = its first non-cancelled claim item")
@@ -71,6 +73,8 @@ def main() -> None:
     args = parse_args()
     if args.cmd == "build":
         build_index()
+    elif args.cmd == "bench":
+        run_bench()
     else:
         run_search(args)
 

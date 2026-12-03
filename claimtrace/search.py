@@ -70,8 +70,7 @@ def ranking(best: np.ndarray) -> np.ndarray:
     return ranked[np.argsort(-best[ranked], kind="stable")]
 
 
-def dense_scores(index: Index, query: str, rows: np.ndarray, model) -> tuple[np.ndarray, np.ndarray]:
-    q = encode(model, [query])[0]
+def dense_scores(index: Index, q: np.ndarray, rows: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     # Only allowed rows are scored, so a narrow filter means less work.
     return reduce_max(index.emb[rows] @ q, rows, index.passage_patent, len(index.patents))
 
@@ -96,10 +95,29 @@ def rrf(*rankings: np.ndarray, n_patents: int) -> np.ndarray:
     return fused
 
 
+def to_results(index: Index, order: np.ndarray, score: np.ndarray,
+               evidence: np.ndarray) -> list[Result]:
+    results = []
+    for position, row in enumerate(order, start=1):
+        p, passage = index.patents[row], evidence[row]
+        results.append(Result(position, p.doc_number, p.title, p.cpc, p.pub_date.isoformat(),
+                              float(score[row]), str(index.kinds[passage]),
+                              index.refs[passage], index.texts[passage]))
+    return results
+
+
 def search(index: Index, query: str, filters: Filters | None = None, rank: str = "hybrid",
            k: int = config.DEFAULT_K, kinds: list[str] | None = None,
            exclude_doc: str | None = None, model=None) -> list[Result]:
     """`model` is only for tests; normal use encodes with the index's own model."""
+    q = None if rank == "bm25" else encode(model or index.encoder, [query])[0]
+    return search_encoded(index, query, q, filters, rank, k, kinds, exclude_doc)
+
+
+def search_encoded(index: Index, query: str, q: np.ndarray | None, filters: Filters | None = None,
+                   rank: str = "hybrid", k: int = config.DEFAULT_K, kinds: list[str] | None = None,
+                   exclude_doc: str | None = None) -> list[Result]:
+    """Search with the query vector already computed, so encoding can be timed apart."""
     allowed = patent_mask(index.patents, filters or Filters())
     if exclude_doc is not None:
         allowed[index.by_doc[exclude_doc]] = False
@@ -113,15 +131,8 @@ def search(index: Index, query: str, filters: Filters | None = None, rank: str =
     if rank == "bm25":
         score, evidence = bm25_scores(index, query, rows)
     else:
-        score, evidence = dense_scores(index, query, rows, model or index.encoder)
+        score, evidence = dense_scores(index, q, rows)
         if rank == "hybrid":
             bm25_best, _ = bm25_scores(index, query, rows)
             score = rrf(ranking(score), ranking(bm25_best), n_patents=len(index.patents))
-
-    results = []
-    for position, row in enumerate(ranking(score)[:k], start=1):
-        p, passage = index.patents[row], evidence[row]
-        results.append(Result(position, p.doc_number, p.title, p.cpc, p.pub_date.isoformat(),
-                              float(score[row]), str(index.kinds[passage]),
-                              index.refs[passage], index.texts[passage]))
-    return results
+    return to_results(index, ranking(score)[:k], score, evidence)
