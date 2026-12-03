@@ -2,7 +2,7 @@
 
 Passage-level patent search with filters, and a fine-tuning and evaluation pipeline for its dense encoder.
 
-Walkthrough video: [TODO: video link]
+Walkthrough video: [Video Explanation]](https://drive.google.com/file/d/1vxgtkXdz-1sfyf8vrxQ_gBxmbOrltc96/view?usp=sharing)
 
 ## Problem
 
@@ -119,7 +119,13 @@ Error analysis found two cancelled-claim markers the parser missed (one test que
 
 Error cases (`results/error_cases.md`):
 
-[TODO: error-case notes]
+1. 20240286439, hybrid-ft rank 19 (BM25 3, dense-ft 48). The headless query is a "wherein" clause that lists rubbers and parts by weight, and the top 3 are other tire patents whose description paragraphs list the same rubbers. Likely cause: a headless generic materials list that dense ranks low.
+2. 20250100329, hybrid-ft rank 7 (BM25 6, dense-ft 20). The headless query lists steps that join two elastomer components by friction, and the top 3 are tire patents with generic elastomer paragraphs; the first 200 characters of the target abstract do not mention these steps. Likely cause: headless generic process steps.
+3. 20240181809, hybrid-ft rank 3, the same in all five systems. Ranks 1 and 2 are 20240181807 and 20240181808, which have the same title and abstract opening as the target, and the query repeats that abstract. Likely cause: sibling filings with the same title and abstract.
+4. 20240217271, dense-ft rank 2 (dense-base 1, hybrid-ft 1). Dense-ft ranks 20250050683 (NON-PNEUMATIC TIRE) first; the target's evidence is para 15, and the sibling 20250100329, with the same title and the same para 15 opening, is at rank 3. Likely cause: a one-rank drop, with a sibling filing close behind.
+5. 20240270016, dense-ft rank 2 (dense-base 1, BM25 2). The query is an intact claim about mating surfaces of a spoke section and a barrel section, and rank 1 (20240066917) has a description paragraph about the same mating surfaces. Likely cause: a one-rank drop to a patent that describes the same parts.
+
+Pattern: in all five cases, the patents ranked above the target have passages that use the query's specific terms (rubber and elastomer lists in 1 and 2, sibling filings in 3 and 4, spoke and barrel mating surfaces in 5).
 
 MPS training is not deterministic, so a retrain can shift fine-tuned numbers slightly; the split and baselines are deterministic.
 
@@ -140,6 +146,6 @@ Next steps:
 
 ## Time spent
 
-[TODO: one line per part]
+I spent 1hour on part 1&2 and then I spent the reamining 1hour5min on part 3 & recording!
 
 Built with Claude Code. The design decisions and analysis are mine.
