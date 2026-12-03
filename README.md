@@ -2,7 +2,7 @@
 
 Passage-level patent search with filters, and a fine-tuning and evaluation pipeline for its dense encoder.
 
-Walkthrough video: [Video Explanation]](https://drive.google.com/file/d/1vxgtkXdz-1sfyf8vrxQ_gBxmbOrltc96/view?usp=sharing)
+Walkthrough video: [Video Explanation link - click to watch](https://drive.google.com/file/d/1vxgtkXdz-1sfyf8vrxQ_gBxmbOrltc96/view?usp=sharing)
 
 ## Problem
 
@@ -31,20 +31,46 @@ Same-CPC slice (134 queries): every metric is within 0.013 of the overall value.
 
 ## Quick start
 
-Prerequisites: Python 3.12, about 2 GB of free disk, no GPU or API key. The first run downloads the MiniLM model from Hugging Face.
+Prerequisites: Python 3.12, about 2 GB of free disk, network access on the first run (to download MiniLM from Hugging Face). No GPU or API key needed.
+
+**Setup**
 
 ```bash
 git clone https://github.com/BhanuHarshaY/claimtrace.git && cd claimtrace
 python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-# Put the 64 patents_ipa*.json files in data/patent_data_small/
+# Unzip the provided data so the 64 patents_ipa*.json files are in data/patent_data_small/
+```
+
+**Part 1: build the index and search** (build takes about 1 minute)
+
+```bash
 python -m claimtrace build
 python -m claimtrace search "reduce tire cavity noise with a sound absorbing member inside the tire"
 python -m claimtrace search "spoke that connects the hub to the rim" --cpc B60B --kw wheel
-python -m claimtrace search --patent 20250121634
-python -m claimtrace bench      # writes results/bench.json
-python -m claimtrace eval       # trains if needed; writes results/eval.json, metrics.md, runs/
-python -m claimtrace errors     # writes results/error_cases.md
+python -m claimtrace search --patent 20250121634   # prior art for a patent in the corpus
+python -m claimtrace search --help                 # all filters and options
+python -m claimtrace bench                         # writes results/bench.json
+```
+
+**Part 2: proof of concept**
+
+```bash
+python poc/index_swap.py demo
+```
+
+**Part 3: train and evaluate** (about 1.5 minutes on the first run)
+
+```bash
+python -m claimtrace eval      # trains if needed; writes results/eval.json, metrics.md, runs/
+python -m claimtrace errors    # writes results/error_cases.md
+```
+
+Re-running overwrites `results/`. Use `git diff results/` to compare with the committed results. Timings and the fine-tuned numbers may differ slightly on other hardware.
+
+**Tests**
+
+```bash
 python -m pytest -q
 ```
 
