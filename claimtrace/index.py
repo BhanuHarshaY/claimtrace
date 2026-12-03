@@ -122,7 +122,7 @@ def build_index(name: str = config.INDEX_NAME, model_id: str = config.MODEL_ID) 
     (folder / "manifest.json").write_text(json.dumps(manifest, indent=2))
     print(f"wrote {folder}  total {manifest['build_seconds']}s")
     flags = dict(sorted(Counter(f for p in patents for f in p.flags).items()))
-    write_build_results(folder, manifest, str(model.device), flags)
+    write_build_results(name, folder, manifest, str(model.device), flags)
 
 
 def disk_bytes(path: Path) -> int:
@@ -131,7 +131,7 @@ def disk_bytes(path: Path) -> int:
     return sum(f.stat().st_size for f in path.rglob("*") if f.is_file())
 
 
-def write_build_results(folder: Path, manifest: dict, device: str, flags: dict) -> None:
+def write_build_results(name: str, folder: Path, manifest: dict, device: str, flags: dict) -> None:
     """Copy build facts to results/, because index/ is never committed."""
     build = {
         "patents": manifest["patents"],
@@ -145,7 +145,8 @@ def write_build_results(folder: Path, manifest: dict, device: str, flags: dict) 
         "bm25_bytes": disk_bytes(folder / "bm25"),
     }
     config.RESULTS_DIR.mkdir(exist_ok=True)
-    path = config.RESULTS_DIR / "build.json"
+    # A non-base index never overwrites results/build.json.
+    path = config.RESULTS_DIR / ("build.json" if name == config.INDEX_NAME else f"build_{name}.json")
     path.write_text(json.dumps(build, indent=2))
     print(json.dumps(build, indent=2))
     print(f"wrote {path}")

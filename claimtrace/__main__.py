@@ -7,6 +7,7 @@ from datetime import date
 
 from claimtrace import config
 from claimtrace.bench import run_bench
+from claimtrace.evaluate import run_eval
 from claimtrace.index import Index, build_index
 from claimtrace.search import Filters, patent_mask, search
 
@@ -16,6 +17,7 @@ def parse_args() -> argparse.Namespace:
     sub = parser.add_subparsers(dest="cmd", required=True)
     sub.add_parser("build", help="build index/base from data/")
     sub.add_parser("bench", help="time pre-filter vs post-filter hybrid search; writes results/bench.json")
+    sub.add_parser("eval", help="Part 3 evaluation; writes results/eval.json, split.json, runs/")
     s = sub.add_parser("search", help="search with a text query or a patent's first claim item")
     s.add_argument("query", nargs="?")
     s.add_argument("--patent", help="doc number; query = its first non-cancelled claim item")
@@ -75,6 +77,8 @@ def main() -> None:
         build_index()
     elif args.cmd == "bench":
         run_bench()
+    elif args.cmd == "eval":
+        run_eval()
     else:
         run_search(args)
 

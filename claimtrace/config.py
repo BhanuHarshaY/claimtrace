@@ -48,3 +48,19 @@ BENCH_FILTERS = {
     "cpc B60B + keyword spoke": {"cpc": ["B60B"], "keywords": ["spoke"]},
     "before 2024-10-01": {"before": date(2024, 10, 1)},
 }
+
+# Part 3 evaluation. Fixed before any test-set run.
+EVAL_TEST_FRACTION = 0.2
+GROUP_ABSTRACT_CHARS = 100
+EVAL_KINDS = ["abstract", "description"]  # claims left out, so a query cannot match its own text
+HIT_KS = (1, 10, 30)
+MRR_K = 10
+BM25_MISS_K = 10
+# Same-CPC slice only for subclasses with at least this many patents (B60B, B60C here).
+# Smaller subclasses leave so few candidates that the hit is automatic.
+SAME_CPC_MIN_PATENTS = 100
+EVAL_SYSTEMS = {  # system -> (index name, rank mode)
+    "bm25": ("base", "bm25"),
+    "dense-base": ("base", "dense"),
+    "hybrid-base": ("base", "hybrid"),
+}
